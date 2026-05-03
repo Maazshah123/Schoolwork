@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Cairo:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 200 100% 97%;
+    --foreground: 220 60% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 60% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 60% 18%;
+
+    --primary: 28 95% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 195 90% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 50% 94%;
+    --muted-foreground: 220 25% 45%;
+
+    --accent: 320 80% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    --sunny: 45 100% 65%;
+    --grass: 140 60% 60%;
+    --berry: 350 85% 70%;
+    --sky: 200 90% 75%;
+    --grape: 270 70% 70%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 60% 88%;
+    --input: 200 60% 90%;
+    --ring: 28 95% 60%;
+
+    --radius: 1.25rem;
+
+    --gradient-sky: linear-gradient(180deg, hsl(200 100% 95%), hsl(180 80% 92%) 60%, hsl(140 70% 92%));
+    --gradient-sunset: linear-gradient(135deg, hsl(28 95% 65%), hsl(350 85% 70%));
+    --gradient-bubblegum: linear-gradient(135deg, hsl(320 80% 75%), hsl(270 75% 75%));
+    --gradient-fresh: linear-gradient(135deg, hsl(195 90% 65%), hsl(140 60% 65%));
+    --gradient-rainbow: linear-gradient(90deg, hsl(350 85% 70%), hsl(28 95% 65%), hsl(45 100% 65%), hsl(140 60% 60%), hsl(195 90% 60%), hsl(270 70% 70%));
+
+    --shadow-soft: 0 10px 30px -10px hsl(220 50% 30% / 0.15);
+    --shadow-pop: 0 18px 40px -12px hsl(28 95% 50% / 0.35);
+    --shadow-glow: 0 0 60px hsl(45 100% 70% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Anchor targets clear the fixed glass header */
+  section[id] {
+    scroll-margin-top: max(5.5rem, calc(env(safe-area-inset-top) + 4.5rem));
+  }
+
+  @media (min-width: 768px) {
+    section[id] {
+      scroll-margin-top: max(6rem, calc(env(safe-area-inset-top) + 4.75rem));
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Fredoka', system-ui, sans-serif;
+    background: var(--gradient-sky);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a[href],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  [dir="rtl"] body {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold;
+  }
+
+  .glass-card {
+    @apply rounded-3xl bg-card/80 backdrop-blur-md border border-white/60;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .floating {
+    animation: floaty 6s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-gradient-sunset {
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-rainbow { background: var(--gradient-rainbow); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+[dir="rtl"] .marquee-track {
+  animation: marquee-rtl 30s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: hsl(var(--muted)); }
+::-webkit-scrollbar-thumb { background: var(--gradient-sunset); border-radius: 999px; }
